@@ -1,26 +1,49 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class PersonalAccountPage {
+
+    private final WebDriver driver;
+    private final WebDriverWait wait;
 
     private final By personalAccountButton =
             By.xpath("//p[text()='Личный Кабинет']");
 
-    private final By loginHeader = By.xpath("//h2[text()='Вход']");
+    private final By loginHeader =
+            By.xpath("//h2[text()='Вход']");
 
-    private final WebDriver driver;
+    private final By profileHeader =
+            By.xpath("//a[text()='Профиль']");
 
     public PersonalAccountPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    @Step("Нажать кнопку «Личный Кабинет»")
     public void clickPersonalAccountButton() {
-        driver.findElement(personalAccountButton).click();
+        wait.until(ExpectedConditions.elementToBeClickable(personalAccountButton))
+                .click();
     }
 
+    @Step("Проверить отображение заголовка «Вход»")
     public boolean isLoginHeaderDisplayed() {
-        return driver.findElement(loginHeader).isDisplayed();
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(loginHeader)
+        ).isDisplayed();
+    }
+
+    @Step("Проверить открытие личного кабинета")
+    public boolean isProfileDisplayed() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(profileHeader)
+        ).isDisplayed();
     }
 }

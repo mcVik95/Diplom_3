@@ -1,11 +1,17 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class RegistrationPage {
 
     private final WebDriver driver;
+    private final WebDriverWait wait;
 
     private final By registerLink =
             By.xpath("//a[text()='Зарегистрироваться']");
@@ -33,37 +39,51 @@ public class RegistrationPage {
 
     public RegistrationPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    @Step("Нажать ссылку «Зарегистрироваться»")
     public void clickRegisterLink() {
-        driver.findElement(registerLink).click();
+        wait.until(ExpectedConditions.elementToBeClickable(registerLink)).click();
     }
 
+    @Step("Нажать ссылку «Войти»")
     public void clickLoginLink() {
-        driver.findElement(loginLink).click();
+        wait.until(ExpectedConditions.elementToBeClickable(loginLink)).click();
     }
 
+    @Step("Нажать ссылку восстановления пароля")
     public void clickForgotPasswordLink() {
-        driver.findElement(forgotPasswordLink).click();
+        wait.until(ExpectedConditions.elementToBeClickable(forgotPasswordLink)).click();
     }
 
+    @Step("Ввести имя: {name}")
     public void enterName(String name) {
-        driver.findElement(nameInput).sendKeys(name);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(nameInput))
+                .sendKeys(name);
     }
 
+    @Step("Ввести email: {email}")
     public void enterEmail(String email) {
-        driver.findElement(emailInput).sendKeys(email);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(emailInput))
+                .sendKeys(email);
     }
 
+    @Step("Ввести пароль")
     public void enterPassword(String password) {
-        driver.findElement(passwordInput).sendKeys(password);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(passwordInput))
+                .sendKeys(password);
     }
 
+    @Step("Нажать кнопку «Зарегистрироваться»")
     public void clickRegisterButton() {
-        driver.findElement(registerButton).click();
+        wait.until(ExpectedConditions.elementToBeClickable(registerButton)).click();
     }
 
+    @Step("Проверить отображение сообщения о некорректном пароле")
     public boolean isErrorMessageDisplayed() {
-        return driver.findElement(errorMessage).isDisplayed();
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(errorMessage)
+        ).isDisplayed();
     }
 }
