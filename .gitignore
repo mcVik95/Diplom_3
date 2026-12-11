@@ -1,0 +1,19 @@
+﻿# IntelliJ IDEA
+.idea/
+*.iml
+
+# Maven
+/target/*
+!/target/site/
+/target/site/*
+!/target/site/allure-maven-plugin/
+!/target/site/allure-maven-plugin/**
+
+# Allure
+.allure/
+allure-results/
+allure-report/
+
+# Operating system
+.DS_Store
+Thumbs.db
