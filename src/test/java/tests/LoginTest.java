@@ -8,8 +8,6 @@ import pages.MainPage;
 import pages.PersonalAccountPage;
 import pages.RegistrationPage;
 
-import java.util.UUID;
-
 import static org.junit.Assert.assertTrue;
 
 public class LoginTest extends BaseTest {
@@ -18,8 +16,11 @@ public class LoginTest extends BaseTest {
     @DisplayName("Переход на страницу входа с главной страницы")
     @Description("Проверяем открытие страницы входа после нажатия кнопки «Войти в аккаунт»")
     public void shouldOpenLoginPageFromMainPage() {
+        PersonalAccountPage personalAccountPage =
+                new PersonalAccountPage(driver);
         MainPage mainPage = new MainPage(driver);
 
+        personalAccountPage.logout();
         mainPage.open();
         mainPage.clickLoginButton();
 
@@ -31,11 +32,10 @@ public class LoginTest extends BaseTest {
     @DisplayName("Переход на страницу входа через личный кабинет")
     @Description("Проверяем открытие страницы входа после нажатия кнопки личного кабинета")
     public void shouldOpenLoginPageFromPersonalAccount() {
-        MainPage mainPage = new MainPage(driver);
         PersonalAccountPage personalAccountPage =
                 new PersonalAccountPage(driver);
 
-        mainPage.open();
+        personalAccountPage.logout();
         personalAccountPage.clickPersonalAccountButton();
 
         assertTrue("Не открылась страница входа через личный кабинет",
@@ -46,10 +46,13 @@ public class LoginTest extends BaseTest {
     @DisplayName("Переход на страницу входа из формы регистрации")
     @Description("Проверяем переход на страницу входа по ссылке из формы регистрации")
     public void shouldOpenLoginPageFromRegistrationForm() {
+        PersonalAccountPage personalAccountPage =
+                new PersonalAccountPage(driver);
         MainPage mainPage = new MainPage(driver);
         RegistrationPage registrationPage =
                 new RegistrationPage(driver);
 
+        personalAccountPage.logout();
         mainPage.open();
         mainPage.clickLoginButton();
         registrationPage.clickRegisterLink();
@@ -63,10 +66,13 @@ public class LoginTest extends BaseTest {
     @DisplayName("Переход на страницу входа из восстановления пароля")
     @Description("Проверяем переход на страницу входа по ссылке из формы восстановления пароля")
     public void shouldOpenLoginPageFromPasswordRecovery() {
+        PersonalAccountPage personalAccountPage =
+                new PersonalAccountPage(driver);
         MainPage mainPage = new MainPage(driver);
         RegistrationPage registrationPage =
                 new RegistrationPage(driver);
 
+        personalAccountPage.logout();
         mainPage.open();
         mainPage.clickLoginButton();
         registrationPage.clickForgotPasswordLink();
@@ -78,32 +84,16 @@ public class LoginTest extends BaseTest {
 
     @Test
     @DisplayName("Успешный вход в аккаунт")
-    @Description("Проверяем регистрацию нового пользователя и вход с его email и паролем")
+    @Description("Проверяем вход с данными пользователя, зарегистрированного через API")
     public void shouldLoginSuccessfully() {
-        MainPage mainPage = new MainPage(driver);
-        RegistrationPage registrationPage =
-                new RegistrationPage(driver);
-        LoginPage loginPage = new LoginPage(driver);
         PersonalAccountPage personalAccountPage =
                 new PersonalAccountPage(driver);
+        LoginPage loginPage = new LoginPage(driver);
 
-        String email = "test" + UUID.randomUUID() + "@yandex.ru";
-        String password = "123456";
+        personalAccountPage.logout();
 
-        mainPage.open();
-        mainPage.clickLoginButton();
-        registrationPage.clickRegisterLink();
-
-        registrationPage.enterName("Тест");
-        registrationPage.enterEmail(email);
-        registrationPage.enterPassword(password);
-        registrationPage.clickRegisterButton();
-
-        assertTrue("После регистрации не открылась страница входа",
-                mainPage.isLoginHeaderDisplayed());
-
-        loginPage.enterEmail(email);
-        loginPage.enterPassword(password);
+        loginPage.enterEmail(testUser.getEmail());
+        loginPage.enterPassword(testUser.getPassword());
         loginPage.clickLoginButton();
 
         personalAccountPage.clickPersonalAccountButton();

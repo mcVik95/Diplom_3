@@ -22,6 +22,12 @@ public class PersonalAccountPage {
     private final By profileHeader =
             By.xpath("//a[text()='Профиль']");
 
+    private final By logoutButton =
+            By.xpath("//button[text()='Выход']");
+
+    private final By modalOverlay =
+            By.cssSelector("div[class*='Modal_modal_overlay']");
+
     public PersonalAccountPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -29,6 +35,8 @@ public class PersonalAccountPage {
 
     @Step("Нажать кнопку «Личный Кабинет»")
     public void clickPersonalAccountButton() {
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(modalOverlay));
+
         wait.until(ExpectedConditions.elementToBeClickable(personalAccountButton))
                 .click();
     }
@@ -45,5 +53,16 @@ public class PersonalAccountPage {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(profileHeader)
         ).isDisplayed();
+    }
+
+
+    @Step("Выйти из аккаунта")
+    public void logout() {
+        wait.until(ExpectedConditions.elementToBeClickable(logoutButton))
+                .click();
+
+        wait.until(
+                ExpectedConditions.invisibilityOfElementLocated(logoutButton)
+        );
     }
 }
